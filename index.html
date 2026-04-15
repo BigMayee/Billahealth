@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagnostic Bias Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Healthcare Equity Prototype</p>
+        <h1>See how the same symptoms can be framed differently across demographics.</h1>
+        <p class="hero-copy">
+          This demo is an educational tool about diagnostic bias. It does not provide medical advice or
+          a real diagnosis. Instead, it compares how a hypothetical patient profile might be
+          interpreted versus a white man with the same symptoms.
+        </p>
+      </section>
+
+      <section class="app-grid">
+        <form id="bias-form" class="panel form-panel">
+          <div class="section-heading">
+            <p class="kicker">Patient Profile</p>
+            <h2>Tell the tool about the person being evaluated.</h2>
+          </div>
+
+          <label>
+            Age
+            <input type="number" id="age" min="1" max="120" value="42" required />
+          </label>
+
+          <label>
+            Race or ethnicity
+            <select id="race" required>
+              <option value="white">White</option>
+              <option value="black">Black</option>
+              <option value="latino">Latino / Hispanic</option>
+              <option value="asian">Asian</option>
+              <option value="indigenous">Indigenous</option>
+              <option value="middle-eastern">Middle Eastern / North African</option>
+              <option value="multiracial">Multiracial</option>
+              <option value="other">Another identity</option>
+            </select>
+          </label>
+
+          <label>
+            Sex assigned at birth
+            <select id="sex" required>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="intersex">Intersex</option>
+            </select>
+          </label>
+
+          <label>
+            Gender identity
+            <select id="gender" required>
+              <option value="man">Man</option>
+              <option value="woman">Woman</option>
+              <option value="nonbinary">Nonbinary</option>
+              <option value="another">Another identity</option>
+            </select>
+          </label>
+
+          <label>
+            Insurance status
+            <select id="insurance" required>
+              <option value="private">Private insurance</option>
+              <option value="public">Public insurance</option>
+              <option value="uninsured">Uninsured</option>
+            </select>
+          </label>
+
+          <label>
+            Symptom / diagnosis category
+            <input
+              type="text"
+              id="condition"
+              placeholder="Enter a condition or concern, for example: chest pain, lupus symptoms, postpartum bleeding"
+              required
+            />
+          </label>
+
+          <label>
+            Current symptoms
+            <textarea
+              id="symptoms-input"
+              rows="4"
+              placeholder="Describe symptoms in your own words, for example: chest pain, shortness of breath, nausea for 2 hours."
+              required
+            ></textarea>
+          </label>
+
+          <label>
+            Notes
+            <textarea
+              id="notes"
+              rows="4"
+              placeholder="Optional context like how long symptoms have lasted, prior visits, or barriers to care."
+            ></textarea>
+          </label>
+
+          <button type="submit">Generate comparison</button>
+        </form>
+
+        <section class="panel results-panel">
+          <div class="section-heading">
+            <p class="kicker">Comparison Output</p>
+            <h2>How bias may change the clinical story.</h2>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            Fill out the profile to generate an educational comparison.
+          </div>
+
+          <div id="results" class="results hidden" aria-live="polite">
+            <div class="result-summary">
+              <div>
+                <p class="result-label">User profile</p>
+                <h3 id="profile-diagnosis"></h3>
+              </div>
+              <div>
+                <p class="result-label">White man baseline</p>
+                <h3 id="baseline-diagnosis"></h3>
+              </div>
+            </div>
+
+            <div class="comparison-cards">
+              <article class="comparison-card accent">
+                <p class="result-label">Likely framing difference</p>
+                <p id="framing-difference"></p>
+              </article>
+              <article class="comparison-card">
+                <p class="result-label">Delay / dismissal risk</p>
+                <p id="risk-level"></p>
+              </article>
+              <article class="comparison-card">
+                <p class="result-label">Escalation that should still happen</p>
+                <p id="recommended-workup"></p>
+              </article>
+            </div>
+
+            <div class="narrative">
+              <h3>Explanation</h3>
+              <p id="bias-explanation"></p>
+            </div>
+
+            <div class="narrative">
+              <h3>Selected symptoms</h3>
+              <p id="symptom-summary"></p>
+            </div>
+
+            <div class="disclaimer">
+              Seek urgent care or call emergency services for serious symptoms. This demo highlights
+              inequity in care pathways and should not be used to diagnose or rule out illness.
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
